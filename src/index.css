@@ -12,3 +12,18 @@
   min-height: 100vh;
   display: flex ;
 }
+.bottom-item {
+  padding-right: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 50px; 
+  cursor:pointer;
+  color: #282828;
+  
+}
+.bottom-item:hover {
+  background-color: #e2e6eb;
+}
