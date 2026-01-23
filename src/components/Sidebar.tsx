@@ -1,11 +1,13 @@
 import { CircleQuestionMark, History, MenuIcon, MessageSquare, Plus, Settings } from 'lucide-react'
 
-const Sidebar = () => {
+type Props = {}
+
+const Sidebar = (props: Props) => {
   return (
     <div className='min-h-screen inline-flex flex-col justify-between bg-[#f0f4f9] py-6 px-4'>
       <div className="top">
-        <MenuIcon className="w-5"/>
-        <div className="new-chat">
+        <MenuIcon className="w-5 block ml-3 cursor-pointer"/>
+        <div className="mt-3 inline-flex items-center gap-2 py-2 px-4 bg-[#e6eaf1] rounded-[50px] text-[14px] text-gray-500 cursor-pointer">
           <Plus className="w-5"/>
           <p className=' '>New Chat</p>
         </div>
