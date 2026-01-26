@@ -27,13 +27,16 @@ app.post("/chat", async (req, res) => {
       ],
     });
 
-    // Safe way to get the text
+    // Map Gemini response correctly
     let text = "No response from Gemini";
 
-    if (response?.output?.length > 0) {
-      const firstOutput = response.output[0];
-      if (firstOutput?.content?.length > 0) {
-        text = firstOutput.content[0].text;
+    if (response?.candidates?.length > 0) {
+      const firstCandidate = response.candidates[0];
+      if (
+        firstCandidate?.content?.parts?.length > 0 &&
+        firstCandidate.content.parts[0].text
+      ) {
+        text = firstCandidate.content.parts[0].text;
       }
     }
 
@@ -43,6 +46,7 @@ app.post("/chat", async (req, res) => {
     res.status(500).json({ error: "Gemini failed" });
   }
 });
+
 
 
 // const models = await ai.models.list();
