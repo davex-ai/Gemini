@@ -18,7 +18,7 @@ app.post("/chat", async (req, res) => {
     const { prompt } = req.body;
 
     const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-3-flash-preview",
       contents: [
         {
           role: "user",
@@ -27,8 +27,15 @@ app.post("/chat", async (req, res) => {
       ],
     });
 
-    const text =
-      response.candidates[0].content.parts[0].text;
+    // Safe way to get the text
+    let text = "No response from Gemini";
+
+    if (response?.output?.length > 0) {
+      const firstOutput = response.output[0];
+      if (firstOutput?.content?.length > 0) {
+        text = firstOutput.content[0].text;
+      }
+    }
 
     res.json({ reply: text });
   } catch (err) {
@@ -36,6 +43,10 @@ app.post("/chat", async (req, res) => {
     res.status(500).json({ error: "Gemini failed" });
   }
 });
+
+
+// const models = await ai.models.list();
+// console.log(models);
 
 app.listen(5000, () =>
   console.log("🚀 Backend running on http://localhost:5000")

@@ -1,5 +1,5 @@
-import MainPage from './components/MainPage'
-import Sidebar from './components/Sidebar'
+import MainPage from './MainPage'
+import Sidebar from './Sidebar'
 
 const App = () => {
   return (
