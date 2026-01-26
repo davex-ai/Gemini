@@ -71,3 +71,15 @@ export default defineConfig([
   },
 ])
 ```
+## Run backend 
+```
+cd backend
+ node index.js
+ ```
+
+## Run Frontend 
+```
+cd backend
+ npm run dev
+ ```
+ ### **Made By [Daveora](https://github.com/davex-ai)**
