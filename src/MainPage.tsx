@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import type { KeyboardEvent, ChangeEvent } from "react";
+import Sidebar from "./Sidebar";
 
 /* 1️⃣ Define explicit types */
 type Role = "user" | "ai";
@@ -24,7 +25,8 @@ interface ChatResponse {
 }
 
 const MainPage: React.FC = () => {
-const clearMessages = () => setMessages([]);  const [input, setInput] = useState<string>("");
+    const clearMessages = () => setMessages([]); 
+ const [input, setInput] = useState<string>("");
   const [messages, setMessages] = useState<Message[]>([]);
 
   const sendPrompt = async (): Promise<void> => {
@@ -65,6 +67,8 @@ const clearMessages = () => setMessages([]);  const [input, setInput] = useState
   };
 
   return (
+    <>
+        <Sidebar onNewChat={clearMessages} /> 
     <div className="flex-[1] min-h-screen pb-[15vh] relative">
       <div className="flex items-center justify-between text-[22px] p-5 text-[#585858]">
         <p>Gemini</p>
@@ -101,42 +105,49 @@ const clearMessages = () => setMessages([]);  const [input, setInput] = useState
 )}
 
 
-        <div className=" absolute bottom-0 w-full max-w-[900px] px-5 m-auto">
-          <div className="flex items-center justify-between gap-5 bg-[#f0f4f9] py-3 px-5 rounded-[50px]">
-            <div className="chat-window max-h-[60vh] overflow-y-auto px-5 space-y-4">
-  {messages.map((msg, i) => (
-    <div
-      key={i}
-      className={`p-4 rounded-xl max-w-[80%] ${
-        msg.role === "user" ? "ml-auto bg-blue-500 text-white" : "mr-auto bg-gray-200 text-black"
-      }`}
-    >
-      {msg.text}
+       <div className="absolute bottom-0 w-full max-w-[900px] m-auto flex flex-col px-5">
+  {/* Chat Window */}
+  <div className="chat-window flex-1 max-h-[60vh] overflow-y-auto space-y-4 mb-4">
+    {messages.map((msg, i) => (
+      <div
+        key={i}
+        className={`p-4 rounded-xl max-w-[80%] ${
+          msg.role === "user"
+            ? "ml-auto bg-blue-500 text-white"
+            : "mr-auto bg-gray-200 text-black"
+        }`}
+      >
+        {msg.text}
+      </div>
+    ))}
+  </div>
+
+  {/* Input Bar */}
+  <div className="flex items-center gap-5 bg-[#f0f4f9] py-3 px-5 rounded-[50px]">
+    <input
+      type="text"
+      value={input}
+      onChange={handleInputChange}
+      onKeyDown={handleKeyDown}
+      placeholder="Enter a Prompt"
+      className="flex-1 bg-transparent border-none outline-none text-[18px]"
+    />
+    <div className="flex gap-3">
+      <ImagePlus className="cursor-pointer" />
+      <Mic className="cursor-pointer" />
+      <Send onClick={sendPrompt} className="cursor-pointer" />
     </div>
-  ))}
+  </div>
+
+  {/* Footer Note */}
+  <p className="text-[13px] my-4 text-center font-light">
+    AI makes mistakes
+  </p>
+</div>
 </div>
 
-<div className="flex items-center justify-between gap-5 bg-[#f0f4f9] py-3 px-5 rounded-[50px]">
-  <input
-    type="text"
-    value={input}
-    onChange={handleInputChange}
-    onKeyDown={handleKeyDown}
-    placeholder="Enter a Prompt"
-    className="flex-[1] bg-transparent border-none outline-none p-2 text-[18px]"
-  />
-  <div className="b-img">
-    <ImagePlus />
-    <Mic />
-    <Send onClick={sendPrompt} className="cursor-pointer" />
-  </div>
-</div>
-          <p className="text-[13px] my-4 mx-auto text-center font-light">
-            AI makes mistakes
-          </p>
-        </div>
-      </div>
     </div>
+    </>
   );
 };
 

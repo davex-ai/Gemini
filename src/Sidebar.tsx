@@ -1,8 +1,11 @@
 import { CircleQuestionMark, History, MenuIcon, MessageSquare, Plus, Settings } from 'lucide-react'
 import { useState } from 'react'
 
+interface SidebarProps {
+  onNewChat: () => void; // must pass a function
+}
 
-const Sidebar = () => {
+const Sidebar: React.FC<SidebarProps> = ({ onNewChat }) => {
   const [extend, setExtend] = useState(false)
   return (
     <div className='min-h-screen inline-flex flex-col justify-between bg-[#f0f4f9] py-6 px-4'>
