@@ -14,22 +14,22 @@ const MainPage = ( ) => {
           <p><span className='head-text'>Hello, Dev</span></p>
           <p>How can I help you today?</p>
         </div>
-        <div className="cards">
+        <div className="section-group grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4 p-5">
           <div className="card">
             <p>suggest beatiful places to see on an upcomming road trip</p>
-            <CompassIcon/>
+            <CompassIcon className='uh-img' />
           </div>
           <div className="card">
             <p>Briefly summarize human evolution</p>
-            <Lightbulb/>
+            <Lightbulb className='uh-img' />
           </div>
           <div className="card">
             <p>Help with a receipie</p>
-            <CookingPotIcon/>
+            <CookingPotIcon className='uh-img' />
           </div>
           <div className="card">
             <p>Help with grocery list</p>
-            <ShoppingCartIcon/>
+            <ShoppingCartIcon className='uh-img' />
           </div>
         </div>
       </div>
