@@ -4,7 +4,7 @@ import Sidebar from './Sidebar'
 const App = () => {
   return (
     <>
-    <Sidebar/>
+    <Sidebar onNewChat={clearMessages} /> //bug here
     <MainPage/>
     </>
   )

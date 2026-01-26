@@ -8,10 +8,14 @@ const Sidebar = () => {
     <div className='min-h-screen inline-flex flex-col justify-between bg-[#f0f4f9] py-6 px-4'>
       <div className="top">
         <MenuIcon onClick={() => setExtend(!extend)} className="w-5 block ml-3 cursor-pointer"/>
-        <div className="mt-[50px] inline-flex items-center gap-2 py-2 px-4 bg-[#e6eaf1] rounded-[50px] text-[14px] text-gray-500 cursor-pointer">
-          <Plus className="w-5"/>
-         {extend ? <p className=' '>New Chat</p>: null} 
-        </div>
+       <div
+  className="mt-[50px] inline-flex items-center gap-2 py-2 px-4 bg-[#e6eaf1] rounded-[50px] text-[14px] text-gray-500 cursor-pointer"
+  onClick={onNewChat} //  bug here
+>
+  <Plus className="w-5"/>
+  {extend ? <p>New Chat</p> : null} 
+</div>
+
         {extend ?
         <div className="flex flex-col">
           <p className="mt-8 mb-5">Recent</p>
