@@ -59,5 +59,10 @@
 .card p{
   font-size: 17px;
   color: #585858;
+}
 
+.b-img{
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }

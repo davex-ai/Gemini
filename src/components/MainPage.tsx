@@ -1,4 +1,4 @@
-import { CompassIcon, CookingPotIcon, Lightbulb, ShoppingCartIcon, User } from 'lucide-react'
+import { CompassIcon, CookingPotIcon, ImagePlus, Lightbulb, Mic, Send, ShoppingCartIcon, User } from 'lucide-react'
 
 // type Props = {}
 
@@ -31,6 +31,17 @@ const MainPage = ( ) => {
             <p>Help with grocery list</p>
             <ShoppingCartIcon className='uh-img' />
           </div>
+        </div>
+        <div className="absolute bottom-0 w-full max-w-[900px] px-5 m-auto">
+          <div className="flex items-center justify-between gap-5 bg-[#f0f4f9] py-3 px-5 rounded-[50px]">
+            <input type="text" placeholder='Enter a Prompt' className='flex-[1] bg-transparent border-none outline-none p-2 text-[18px]' />
+            <div className='b-img'>
+              <ImagePlus/>
+              <Mic />
+              <Send />
+            </div>
+          </div>
+          <p className="text-13px] my-4 mx-auto text-center font-light">AI makes mistakes</p>
         </div>
       </div>
     </div>
